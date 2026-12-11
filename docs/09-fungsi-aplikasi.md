@@ -37,6 +37,8 @@ Setiap orang **hanya melihat menu dan data yang menjadi haknya**. Misalnya, guru
 
 ## 3. Perjalanan seorang siswa di LMS
 
+Diagram use case per peran dan alur tiap proses (absensi, ujian, SP, rapor, kesiapan, seleksi) ada di [11-diagram-alur.md](11-diagram-alur.md).
+
 ```mermaid
 flowchart LR
     A[Masuk angkatan] --> B[Aktif belajar]

@@ -22,6 +22,43 @@ Cara menyalakan aplikasi dijelaskan di [07-panduan-menjalankan.md](07-panduan-me
 | Reset data          | `php artisan migrate:fresh --seed` (semua login ikut terhapus, jadi login ulang)                        |
 | Alur cerita         | Pimpinan melihat → admin menyiapkan → guru mengajar → siswa ujian → disiplin → rapor → seleksi → alumni |
 
+### Peta alur presentasi
+
+Warna kotak = profil browser yang dipakai. ★ = adegan inti bila waktu sempit. Diagram lain (use case dan alur tiap proses) ada di [11-diagram-alur.md](11-diagram-alur.md).
+
+```mermaid
+flowchart TD
+    O(["Pembukaan ★"]) --> B1
+
+    subgraph B1["Babak 1 · Melihat dan menyiapkan"]
+        direction LR
+        s1["1 · Dasbor pimpinan ★<br/>pimpinan"]:::pimpinan --> s2["2 · Angkatan dan jadwal<br/>admin"]:::admin
+    end
+
+    subgraph B2["Babak 2 · Mengajar dan menilai"]
+        direction LR
+        s3["3 · Absensi ★<br/>guru2"]:::guru --> s4["4 · Tryout di HP ★<br/>guru2 lalu siswa 1400001"]:::siswa --> s5["5 · Tes fisik<br/>guru3"]:::fmd
+    end
+
+    subgraph B3["Babak 3 · Membina dan melapor"]
+        direction LR
+        s6["6 · Poin sampai SP ★<br/>guru2 lalu pimpinan"]:::guru --> s7["7 · Rapor ke wali ★<br/>pimpinan lalu incognito"]:::pimpinan
+    end
+
+    subgraph B4["Babak 4 · Seleksi dan tata kelola"]
+        direction LR
+        s8["8 · Kesiapan, seleksi, alumni ★<br/>pimpinan"]:::pimpinan --> s9["9 · Pengaturan dan log audit<br/>admin lalu pimpinan"]:::admin
+    end
+
+    B1 --> B2 --> B3 --> B4 --> C(["Penutup: Segera Hadir ★"])
+
+    classDef pimpinan fill:#fee2e2,stroke:#b91c1c,color:#111827
+    classDef admin fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef guru fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef fmd fill:#ffedd5,stroke:#c2410c,color:#111827
+    classDef siswa fill:#fef9c3,stroke:#a16207,color:#111827
+```
+
 ---
 
 ## 1. Akun dan profil browser

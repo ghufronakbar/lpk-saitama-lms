@@ -6,6 +6,41 @@ Format entri: tanggal, fase, ringkasan, rincian, masalah & solusi, verifikasi, l
 
 ---
 
+## 11 Desember 2026 — Diagram use case dan alur
+
+**Fase:** 1E (bahan presentasi). **Berikutnya:** presentasi ke LPK dari laptop, deploy demo ke subdomain, lalu Fase 2.
+
+### Ringkasan
+
+Dokumen baru [11-diagram-alur.md](11-diagram-alur.md) berisi diagram supaya alur lebih mudah dibaca orang non-teknis: use case per peran (pimpinan dan admin, guru dan asrama, siswa dan wali) beserta tabel akses, gambaran besar dari catatan harian ke keputusan, perjalanan status siswa, serta flowchart absensi, ujian, tes fisik, poin dan SP, rapor, kesiapan, seleksi 8 tahap, tonggak sampai alumni, dan akun/login. Naskah presentasi (doc 10) mendapat peta alur 4 babak.
+
+### Rincian
+
+- Diagram ditulis dengan Mermaid di Markdown (tampil sebagai gambar di GitHub). Warna kotak mengikuti peran dan sama dengan warna profil browser di naskah.
+- Isi diagram dicocokkan dengan kode:
+    - hak akses dari middleware `role:` di `routes/web.php`;
+    - perpindahan status dari `Lifecycle`, `ReadinessController`, `SelectionTracker`, dan `JourneyController::MOVES`;
+    - ambang SP dari rule set (SP1 20, SP2 10; SP3 tidak diatur);
+    - pembahasan ujian terbuka saat ujian ditutup atau jam tutup lewat;
+    - rapor hanya difinalkan pimpinan.
+- `docs/diagram/build.py` membuat `diagram-alur.html` dan `naskah-presentasi.html` dari doc 11 dan 10. Halaman ini memuat marked + mermaid dari jsDelivr (perlu internet), bisa dibuka di browser biasa, dan bisa dicetak ke PDF. Markdown tetap sumber utama; jalankan ulang skrip setelah mengubah doc 10/11.
+- `.claude/launch.json` mendapat konfigurasi `docs` (server statis folder `docs/` di port 8020) untuk memeriksa halaman diagram di panel browser.
+
+### Masalah & solusi
+
+| Masalah                                                                                          | Solusi                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Use case dalam subgraph melebar ke samping (4.000 px) sehingga tulisan sangat kecil              | Mermaid mengabaikan `direction` di subgraph yang punya garis ke luar. Diganti tata letak aktor di kiri dengan garis ke tiap use case; pimpinan cukup diberi panah "juga bisa semua pekerjaan admin". |
+| Delapan garis "gugur" di diagram seleksi membuatnya kusut                                        | Diganti alur berulang: ikut tahap → input hasil → gugur/lolos → sudah tahap 8? Urutan tahap ditulis di bawah diagram.                                                                                |
+| Diagram status dan alumni terlalu lebar dalam arah kiri-ke-kanan                                 | Dibuat vertikal; tonggak alumni dikelompokkan per status yang dihasilkan.                                                                                                                            |
+| Halaman HTML yang dibuka dari disk di panel browser aplikasi tampil sebagai cuplikan tanpa skrip | Diperiksa lewat server statis lokal (`docs` di launch.json). Ke-15 diagram (14 di doc 11, 1 di doc 10) tergambar tanpa galat sintaks.                                                                |
+
+### Verifikasi
+
+Semua diagram dirender dengan mermaid 11 dan diperiksa tampilannya di browser. `npm run check` untuk format dokumen.
+
+---
+
 ## 11 Desember 2026 — Naskah presentasi demo
 
 **Fase:** 1E (persiapan presentasi sebelum deploy). **Berikutnya:** presentasi ke LPK dari laptop, deploy demo ke subdomain, lalu Fase 2.
