@@ -1,0 +1,20 @@
+import type { Auth } from '@/types/auth';
+import type { NavGroup } from '@/types/lms';
+
+declare module 'react' {
+    interface InputHTMLAttributes<T> {
+        passwordrules?: string;
+    }
+}
+
+declare module '@inertiajs/core' {
+    export interface InertiaConfig {
+        sharedPageProps: {
+            name: string;
+            auth: Auth;
+            navigation: NavGroup[];
+            sidebarOpen: boolean;
+            [key: string]: unknown;
+        };
+    }
+}
