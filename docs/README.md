@@ -1,6 +1,6 @@
 # Dokumentasi LMS LPK Saitama
 
-Dokumentasi pengembangan LMS untuk LPK Saitama (persiapan magang IM Japan). Baca berurutan bila baru bergabung. Untuk pembaca non-teknis, mulai dari [09](09-fungsi-aplikasi.md); untuk mencoba aplikasi, [07](07-panduan-menjalankan.md); untuk mempresentasikannya, [10](10-naskah-presentasi.md); untuk gambaran visual, [11](11-diagram-alur.md).
+Dokumentasi pengembangan LMS untuk LPK Saitama (persiapan magang IM Japan). Baca berurutan bila baru bergabung. Untuk pembaca non-teknis, mulai dari [09](09-fungsi-aplikasi.md); untuk mencoba aplikasi, [07](07-panduan-menjalankan.md); untuk mempresentasikannya, [10](10-naskah-presentasi.md); untuk gambaran visual, [11](11-diagram-alur.md); untuk batasan MVP, [12](12-batasan-mvp.md).
 
 | No. | Dokumen                                          | Isi                                                                                                       |
 | --- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -16,6 +16,7 @@ Dokumentasi pengembangan LMS untuk LPK Saitama (persiapan magang IM Japan). Baca
 | 09  | [Fungsi aplikasi](09-fungsi-aplikasi.md)         | Untuk non-teknis: siapa memakai apa, perjalanan siswa, fungsi tiap menu, contoh pemakaian, FAQ, istilah   |
 | 10  | [Naskah presentasi](10-naskah-presentasi.md)     | Persiapan demo, profil browser dan akun, urutan adegan dengan tombol dan poin bicara, rencana cadangan    |
 | 11  | [Diagram alur](11-diagram-alur.md)               | Use case per peran dan flowchart tiap proses (absensi, ujian, SP, rapor, kesiapan, seleksi, alumni, akun) |
+| 12  | [Batasan MVP](12-batasan-mvp.md)                 | Apa yang belum bisa atau belum pasti, dan syarat sebelum uji coba dengan data asli                        |
 
 ## Cara memperbarui dokumentasi
 
@@ -24,4 +25,5 @@ Dokumentasi pengembangan LMS untuk LPK Saitama (persiapan magang IM Japan). Baca
 - **Setiap sesi kerja** → tambah entri di atas 06.
 - **Tabel/kolom berubah** → perbarui 03 bersamaan dengan migrasinya.
 - **Doc 10 atau 11 berubah** → jalankan `python3 docs/diagram/build.py` supaya halaman HTML di `docs/diagram/` (diagram siap dibuka di browser) ikut diperbarui.
+- **Batasan MVP dihapus atau bertambah** → perbarui 12 bersamaan dengan kodenya.
 - **Modul baru atau status modul berubah** → ubah `config/lms.php` (menu dan halaman rencana mengikuti otomatis), lalu sesuaikan 02.

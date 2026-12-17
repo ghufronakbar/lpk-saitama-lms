@@ -6,6 +6,67 @@ Format entri: tanggal, fase, ringkasan, rincian, masalah & solusi, verifikasi, l
 
 ---
 
+## 14 Desember 2026 — Slide langkah dengan screenshot LMS
+
+**Fase:** 1E (bahan presentasi). **Berikutnya:** presentasi ke LPK, deploy demo ke subdomain.
+
+### Ringkasan
+
+Deck Canva "LMS LPK Saitama — Presentasi MVP" bertambah 12 **slide langkah**, dari 15 menjadi 27 slide. Tiap slide langkah berisi screenshot LMS dalam mode terang dan 3–4 langkah bernomor, dan diletakkan tepat setelah slide babaknya. Slide ini berguna sebagai ringkasan adegan dan sebagai cadangan bila demo langsung gagal. Urutan slide di doc 10 "Slide pendamping" dan §5 sudah diperbarui.
+
+### Rincian
+
+- Aplikasi dijalankan dengan data demo baru (`migrate:fresh --seed`), lalu tiap adegan diperankan dengan akun demonya (pimpinan, admin, `guru2`, `guru3`, siswa `1400001`, dan tautan wali) lewat Chrome headless yang dikendalikan dengan CDP. Tidak ada paket baru yang dipasang.
+- Mode terang dipaksa lewat cookie `appearance=light`, `localStorage.appearance`, dan emulasi `prefers-color-scheme: light`.
+- Ukuran: desktop 1440×900 dengan skala 2×, HP 390×844 dengan skala 3×. Ada 15 screenshot terpilih di `docs/presentasi/screenshot/`.
+- Untuk slide, screenshot desktop diberi bingkai jendela browser dan screenshot HP diberi bingkai ponsel (PNG transparan). Adegan 4 memakai tiga layar HP (dasbor, aturan ujian, soal); adegan 7 memakai rapor di desktop dan rapor wali di HP.
+- Slide langkah: 7–8 (adegan 1–2), 10–13 (adegan 3–5), 15–16 (adegan 6–7), 18–21 (adegan 8–9).
+
+### Masalah & solusi
+
+- Urutan soal dan pilihan **diacak per percobaan**, jadi klik berdasarkan teks jawaban gagal pada percobaan berikutnya. Jawaban kini dipilih lewat elemen `[role="radio"]`.
+- Pada pengambilan pertama, jawaban yang terpilih salah (「ソ」 dijawab "n"). Diganti ke jawaban yang benar ("so"), karena guru bahasa Jepang di LPK akan langsung melihatnya.
+- Dasbor siswa yang diambil setelah ujian dimulai menampilkan tombol "Lanjutkan", tidak cocok dengan naskah yang menyebut "Mulai". Percobaan dihapus, lalu ketiga layar HP diambil ulang berurutan.
+- Mode edit Canva yang tersedia tidak bisa memilih font. Teks slide langkah memakai font bawaan Canva, sedikit berbeda dari judul slide lain. Bila perlu, samakan di Canva.
+
+### Verifikasi
+
+Ke-27 slide dicek lewat thumbnail: urutan babak → langkah benar, gambar tidak terpotong, teks tidak menabrak gambar. Data demo di-reset lagi setelah pengambilan screenshot. `npm run check`, `npm run types:check`, `npm run build`, `vendor/bin/pint --test`, dan `php artisan test` lulus.
+
+---
+
+## 14 Desember 2026 — Catatan batasan MVP dan slide presentasi
+
+**Fase:** 1E (bahan presentasi). **Berikutnya:** presentasi ke LPK, deploy demo ke subdomain, lalu syarat uji coba di doc 12 §6.
+
+### Ringkasan
+
+Dokumen baru [12-batasan-mvp.md](12-batasan-mvp.md) mencatat apa yang belum bisa atau belum pasti di MVP, supaya tidak ada salah paham saat presentasi atau sebelum data asli masuk: konten dan data masih contoh, aturan yang perlu dikonfirmasi LPK, fitur yang belum ada, batasan teknis dan keamanan, aturan data demo, dan daftar syarat sebelum uji coba dengan data asli. Isinya menjadi dasar slide "Batasan" dan "Yang kami perlukan dari LPK" di deck presentasi.
+
+### Rincian
+
+- Setiap batasan dicek ke kode, bukan hanya ke dokumen:
+    - tipe soal hanya pilihan ganda dan isian (`QuestionController::TYPES`);
+    - email bawaan `MAIL_MAILER=log`, jadi lupa password lewat email belum jalan;
+    - pengawasan ujian hanya menghitung pindah tab (`tab_switch_count`);
+    - tautan rapor wali adalah signed URL 90 hari (`lms.report_link_days`) yang tidak bisa dicabut; bila rapor dibuka lagi ke draf, halaman wali kosong sampai rapor difinalkan ulang;
+    - target fisik belum dibedakan menurut jenis kelamin, padahal kolom `students.gender` ada;
+    - ekspor CSV baru ada di rekap kehadiran.
+- Ditemukan satu celah yang layak ditutup sebelum data asli: **password sementara tidak wajib diganti** saat login pertama. Dicatat di §6 sebagai syarat uji coba, belum dibuat.
+- Ditautkan dari `README.md`, `docs/README.md` (beserta aturan memperbaruinya), dan doc 02 §5.
+- **Deck Canva** "LMS LPK Saitama — Presentasi MVP" (15 slide, 16:9, latar terang dengan aksen merah dan biru tua): judul, kondisi sekarang, alur siswa, peran, alur demo, empat slide babak, prinsip, batasan, kebutuhan dari LPK, rencana, langkah berikutnya, penutup. Urutan pemakaiannya di antara adegan dicatat di doc 10 bagian "Slide pendamping".
+
+### Masalah & solusi
+
+- Generator desain Canva **membuang isi `points`** di outline: dua draf pertama hanya berisi judul dan deskripsi, dengan kotak dan titik timeline kosong. Solusi: semua poin ditulis di `description` dengan baris "•", karena bagian itu selalu tampil. Dua draf gagal masih ada di akun Canva (judul "Demo LMS LPK Saitama") dan bisa dihapus.
+- Teks isi hasil generator berukuran 31 px dan terlalu kecil untuk proyektor. Diperbesar menjadi 44 px lewat mode edit; slide terpadat (babak 3 dan 4) tetap berakhir di sekitar 830 px tanpa menabrak hiasan.
+
+### Verifikasi
+
+`npm run check`, `npm run types:check`, `npm run build`, `vendor/bin/pint --test`, dan `php artisan test` (130 tes) lulus. Ke-15 slide dicek lewat thumbnail.
+
+---
+
 ## 11 Desember 2026 — Diagram use case dan alur
 
 **Fase:** 1E (bahan presentasi). **Berikutnya:** presentasi ke LPK dari laptop, deploy demo ke subdomain, lalu Fase 2.

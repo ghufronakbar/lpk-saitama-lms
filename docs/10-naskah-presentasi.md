@@ -378,6 +378,31 @@ Format tiap adegan: **Profil** dan durasi, **Klik** (langkah di layar), **Kataka
 - "Yang sudah Bapak/Ibu lihat adalah MVP yang bisa dipakai. Menu Segera Hadir adalah rencana berikutnya: integrasi CRM, status pembayaran, notifikasi WhatsApp otomatis, simulator JFT-Basic dan JLPT, aplikasi offline, portal alumni, serta latihan pengucapan dengan AI."
 - "Langkah berikutnya: memasang versi demo di subdomain LPK supaya tim bisa mencoba sendiri, mengumpulkan masukan, lalu menentukan prioritas fase berikutnya."
 
+### Slide pendamping
+
+Deck 27 slide di Canva (judul **"LMS LPK Saitama — Presentasi MVP"**) dipakai di antara adegan. Slide menjelaskan _kenapa_, browser menunjukkan _bagaimana_. Pindah ke browser setiap kali slide babak selesai dibahas.
+
+Setiap slide babak diikuti **slide langkah**: screenshot LMS (mode terang, data demo) dengan 3–4 langkah bernomor dari adegan itu. Bila demo langsung lancar, lewati slide langkah atau tampilkan sekilas sebagai ringkasan sebelum pindah babak. Bila server, Wi-Fi, atau HP bermasalah, jelaskan adegan lewat slide langkah (lihat §5).
+
+| Slide | Isi                                                                          | Kapan                                                          |
+| ----- | ---------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1–4   | Judul, kondisi sekarang, alur, peran                                         | Pembukaan (ganti poin bicara pembukaan)                        |
+| 5     | Alur demo 4 babak                                                            | Sebelum adegan 1                                               |
+| 6     | Babak 1                                                                      | Lalu adegan 1–2 di browser                                     |
+| 7–8   | Langkah: dasbor pimpinan, jadwal dari template                               | Ringkasan atau cadangan adegan 1–2                             |
+| 9     | Babak 2                                                                      | Lalu adegan 3–5                                                |
+| 10–13 | Langkah: absensi, tryout di HP siswa, guru memantau tryout, tes fisik        | Ringkasan atau cadangan adegan 3–5                             |
+| 14    | Babak 3                                                                      | Lalu adegan 6–7                                                |
+| 15–16 | Langkah: poin disiplin sampai SP, rapor ke wali tanpa akun                   | Ringkasan atau cadangan adegan 6–7                             |
+| 17    | Babak 4                                                                      | Lalu adegan 8–9                                                |
+| 18–21 | Langkah: kesiapan seleksi, pelacak seleksi, perjalanan dan alumni, log audit | Ringkasan atau cadangan adegan 8–9                             |
+| 22–26 | Prinsip, batasan, kebutuhan dari LPK, rencana, langkah berikutnya            | Penutup (menggantikan tur menu Segera Hadir bila waktu sempit) |
+| 27    | Terima kasih, tanya jawab                                                    | Akhir                                                          |
+
+Slide "Batasan" (23) dan "Yang kami perlukan dari LPK" (24) diambil dari [12-batasan-mvp.md](12-batasan-mvp.md). Pakai slide 24 untuk mengumpulkan keputusan: catat jawaban LPK langsung di [01-keputusan.md](01-keputusan.md) bagian "Masih menunggu dari LPK Saitama".
+
+Screenshot aslinya (tanpa bingkai) ada di [presentasi/screenshot/](presentasi/screenshot/), diambil 14 Des 2026. Bila tampilan halaman berubah, ambil ulang dan ganti gambarnya di Canva supaya slide tidak berbeda dengan demo.
+
 ---
 
 ## 4. Pertanyaan yang mungkin muncul
@@ -409,6 +434,7 @@ Pertanyaan lain dan istilah ada di [09-fungsi-aplikasi.md](09-fungsi-aplikasi.md
 | Adegan 3 tidak ada sesi                      | Absensi → **Hari sebelumnya** sampai hari yang ada sesi.                                                                      |
 | Buat sesi Angkatan 142 menghasilkan 0 sesi   | Tanggal di luar periode angkatan. Isi mulai dari tanggal mulai angkatan (tertulis di halaman angkatan).                       |
 | `Unable to locate file in Vite manifest`     | Jalankan `npm run build`, lalu muat ulang.                                                                                    |
+| Server atau Wi-Fi mati dan tidak cepat pulih | Lanjutkan dengan slide langkah di deck (slide 7–8, 10–13, 15–16, 18–21): tiap adegan punya screenshot dan langkahnya.         |
 
 ---
 

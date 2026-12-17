@@ -11,6 +11,7 @@ Dokumentasi lengkap ada di [`docs/`](docs/README.md). Mulai dari:
 - [Fungsi aplikasi](docs/09-fungsi-aplikasi.md): penjelasan untuk pembaca non-teknis.
 - [Naskah presentasi](docs/10-naskah-presentasi.md): profil browser, akun, dan alur demo langkah demi langkah.
 - [Diagram alur](docs/11-diagram-alur.md): use case per peran dan flowchart tiap proses (versi siap buka di browser: `docs/diagram/diagram-alur.html`).
+- [Batasan MVP](docs/12-batasan-mvp.md): apa yang belum ada di MVP dan syarat sebelum uji coba dengan data asli.
 
 ## Teknologi
 

@@ -188,4 +188,4 @@ Dibuat oleh seeder (`php artisan migrate:fresh --seed`). Password semua akun dem
 
 ## 5. Hal di luar MVP
 
-Lihat [04-fase-pengembangan.md](04-fase-pengembangan.md) bagian Fase 2 dan Fase 3.
+Lihat [04-fase-pengembangan.md](04-fase-pengembangan.md) bagian Fase 2 dan Fase 3. Batasan yang perlu diketahui sebelum presentasi atau uji coba dirangkum di [12-batasan-mvp.md](12-batasan-mvp.md).
