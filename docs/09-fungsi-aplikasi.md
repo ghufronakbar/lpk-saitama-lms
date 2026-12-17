@@ -205,7 +205,7 @@ Tidak. Konten contoh dibuat sendiri. Materi resmi LPK (misalnya Tekisuto) baru d
 | **Jisshujikan**     | Jam belajar mandiri, biasanya di asrama                                                                |
 | **Kaiwa**           | Latihan percakapan bahasa Jepang                                                                       |
 | **Tryout**          | Ujian latihan yang meniru tes seleksi                                                                  |
-| **SP**              | Surat peringatan (SP1, SP2, SP3) bila poin disiplin turun ke ambang tertentu                           |
+| **SP**              | Surat peringatan (SP1, SP2; SP3 bila diatur) bila poin disiplin turun ke ambang tertentu               |
 | **Rule set**        | Kumpulan aturan dan batas seleksi yang berlaku untuk satu program pada periode tertentu                |
 | **Pra-MCU / MCU**   | Pemeriksaan kesehatan awal / resmi                                                                     |
 | **CoE**             | _Certificate of Eligibility_, dokumen izin tinggal dari Jepang sebelum berangkat                       |

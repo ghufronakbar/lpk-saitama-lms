@@ -27,7 +27,7 @@ Pengembangan dibagi menjadi empat fase. Setiap fase punya tujuan, daftar pekerja
 - [x] Seeder data demo: 3 program, angkatan 137–142 (142 masih direncanakan) + angkatan lama 124, 118, 96; 123 siswa dengan status aktif sampai alumni; kurikulum contoh; soal contoh; absensi, kebugaran, ujian, wawancara, disiplin + SP, seleksi, perjalanan ke Jepang
 - [x] Kerangka navigasi berbahasa Indonesia + halaman error 403/404 berbahasa Indonesia
 - [x] Halaman siap dicoba (tampilan baca): dasbor per peran (pimpinan/admin, guru, pembimbing asrama, siswa), data siswa + filter, profil siswa lengkap, program & angkatan + rule set, kurikulum
-- [x] Halaman rencana untuk modul Fase 1 dan halaman Coming Soon untuk Fase 2–3
+- [x] Halaman rencana untuk modul Fase 1 dan halaman Segera Hadir untuk Fase 2–3
 - [x] Log audit saat profil siswa dibuka
 - [x] Tes otomatis: 41 tes (auth, profil, akses per peran, dasbor, placeholder modul)
 - [x] Panduan deploy cPanel ([05-deploy-cpanel.md](05-deploy-cpanel.md))
@@ -125,7 +125,7 @@ Tes otomatis: `tests/Feature/ReportSelectionTest.php`.
 | 6. Pelanggaran → SP1 → pimpinan menyetujui | `FmdDisciplineTest::test_violation_reaching_twenty_points_proposes_sp1_for_approval`             |
 | 7. Rapor → final → tautan wali             | `ReportSelectionTest::test_a_class_report_is_finalized_and_opened_by_the_guardian_without_login` |
 | 8. Kesiapan → seleksi → berangkat/alumni   | `ReportSelectionTest` (kesiapan, tahap seleksi, tonggak perjalanan)                              |
-| 9. Menu Coming Soon                        | `LmsAccessTest`                                                                                  |
+| 9. Menu Segera Hadir                       | `LmsAccessTest`                                                                                  |
 
 Tes otomatis fase ini: `tests/Feature/DashboardAuditTest.php`, `tests/Feature/SettingsPagesTest.php`.
 

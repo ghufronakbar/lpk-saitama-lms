@@ -10,7 +10,7 @@ Panduan ini untuk siapa pun yang ingin **menyalakan LMS di komputer sendiri** la
 
 | Program                   | Versi                   | Cara cek                |
 | ------------------------- | ----------------------- | ----------------------- |
-| PHP                       | 8.3 atau lebih baru     | `php -v`                |
+| PHP                       | 8.4.1 atau lebih baru   | `php -v`                |
 | Composer                  | 2.x                     | `composer -V`           |
 | Node.js (lewat nvm)       | **24** (minimal 22.18)  | `node -v`               |
 | Ekstensi PHP `pdo_sqlite` | bawaan PHP di Mac/Linux | `php -m \| grep sqlite` |

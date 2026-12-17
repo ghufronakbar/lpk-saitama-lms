@@ -15,11 +15,11 @@ Dokumentasi lengkap ada di [`docs/`](docs/README.md). Mulai dari:
 
 ## Teknologi
 
-Laravel 13 (PHP ≥ 8.3) · Inertia 3 · React 19 · TypeScript · Tailwind 4 · shadcn/ui · Fortify · Wayfinder. Target hosting: cPanel (lihat [docs/05-deploy-cpanel.md](docs/05-deploy-cpanel.md)).
+Laravel 13 (PHP ≥ 8.4.1) · Inertia 3 · React 19 · TypeScript · Tailwind 4 · shadcn/ui · Fortify · Wayfinder. Target hosting: cPanel (lihat [docs/05-deploy-cpanel.md](docs/05-deploy-cpanel.md)).
 
 ## Menjalankan di lokal
 
-Kebutuhan: PHP 8.3+, Composer, Node.js 24 (lewat nvm; minimal 22.18).
+Kebutuhan: PHP 8.4.1+, Composer, Node.js 24 (lewat nvm; minimal 22.18).
 
 ```bash
 composer install

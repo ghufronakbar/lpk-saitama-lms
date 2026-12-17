@@ -24,9 +24,9 @@ Rujukan: [01-keputusan.md](01-keputusan.md) untuk alasan, [03-skema-database.md]
 | Dasbor                   | ✅                       | ✅                                                   | ✅ (kelasnya)       | ✅ (asrama)       | ✅ (dirinya)                            |
 | Program & angkatan       | ✅                       | ✅                                                   | 👁                   | —                 | —                                       |
 | Kelas & jadwal           | ✅                       | ✅                                                   | 👁                   | 👁                 | 👁 (jadwalnya)                           |
-| Data siswa               | ✅                       | ✅                                                   | 👁                   | 👁 (penghuni)      | 👁 (dirinya)                             |
-| Dokumen & MCU            | ✅                       | ✅                                                   | —                   | —                 | 👁 (dirinya)                             |
-| Kurikulum & materi       | ✅                       | ✅                                                   | ✏️ (progres bab)    | —                 | 👁                                       |
+| Data siswa               | ✅                       | ✅                                                   | 👁                   | 👁 (penghuni)      | —                                       |
+| Dokumen & MCU            | ✅                       | ✅                                                   | —                   | —                 | —                                       |
+| Kurikulum & materi       | ✅                       | ✅                                                   | ✏️ (progres bab)    | 👁                 | 👁                                       |
 | Absensi                  | ✅                       | ✅                                                   | ✏️                  | ✏️ (jisshujikan)  | 👁 (dirinya)                             |
 | Bank soal                | ✅                       | ✅                                                   | ✅                  | —                 | —                                       |
 | Ujian & tryout           | ✅                       | ✅                                                   | ✅                  | —                 | ✏️ (mengerjakan)                        |
@@ -47,7 +47,7 @@ Setiap modul ditulis dengan fitur dan **kriteria selesai** (acceptance criteria)
 
 - Login dengan **username** (NIS untuk siswa) + password, 2FA opsional untuk staf.
 - Navigasi samping dikelompokkan per area dan disaring sesuai peran.
-- Halaman modul yang belum dibangun menampilkan rencana fiturnya; modul fase lanjut berlabel **Coming Soon**.
+- Halaman modul yang belum dibangun menampilkan rencana fiturnya; modul fase lanjut berlabel **Segera Hadir**.
 - **Selesai bila:** setiap akun demo bisa login dan hanya melihat menu sesuai perannya.
 
 ### 2.2 Program, angkatan, kelas, jadwal (Fase 1A)
@@ -156,23 +156,23 @@ Setiap dasbor dimulai dari daftar **"Perlu tindakan"**. Tiap butir menunjukkan j
 - Semua perubahan tercatat di log audit beserta nilai lama → baru.
 - **Selesai bila:** mengubah benar minimal matematika di rule set aktif langsung mengubah indikator kesiapan, dan versi salinan baru berlaku setelah diaktifkan.
 
-### 2.12 Coming Soon (ditampilkan di menu)
+### 2.12 Segera Hadir (ditampilkan di menu)
 
 Integrasi CRM · Pembayaran · Notifikasi WhatsApp otomatis · Aplikasi offline (PWA) · Portal alumni · Latihan pengucapan · Simulator JFT/JLPT lengkap.
 
 ## 3. Skenario demo presentasi
 
-Urutan yang disarankan (±15 menit). Versi naskah lengkap dengan akun, tombol, dan poin bicara: [10-naskah-presentasi.md](10-naskah-presentasi.md).
+Urutan yang disarankan (±25 menit; versi singkat ±20 menit). Ringkasan ini mengikuti [10-naskah-presentasi.md](10-naskah-presentasi.md), yang berisi akun, tombol, dan poin bicara lengkap. Bila keduanya berbeda, naskah 10 yang dipakai.
 
-1. **Pimpinan** login → dasbor: 4 angkatan berjalan, corong seleksi angkatan 137.
-2. **Admin** → angkatan 141 baru → kelas → jadwal dari template → sesi minggu ini.
-3. **Guru** di HP → sesi hari ini → absensi → tandai bab 5 selesai.
-4. **Guru** → buka tryout IM Japan bab 1–12 → **siswa** mengerjakan di HP (audio diputar sekali) → nilai muncul.
-5. **Guru** → input hasil lari kelas → grafik siswa vs target 12 menit.
-6. **Pembimbing asrama** → pelanggaran → poin siswa turun ke 20 → usulan SP1 → **pimpinan** menyetujui.
-7. **Pimpinan** → rapor bulanan → finalkan → tautan wali → "Kirim via WhatsApp".
-8. **Pimpinan** → kesiapan seleksi → rekomendasikan 3 siswa → pelacak seleksi → lanjut sampai berangkat dan alumni.
-9. Tutup dengan menu **Coming Soon** sebagai peta jalan.
+1. **Pimpinan** → dasbor: daftar "Perlu tindakan", corong seleksi angkatan 137.
+2. **Admin** → angkatan 142 (rencana) → kelas → sesi dibuat dari template → hari libur dibatalkan.
+3. **Guru** → absensi sesi hari ini → tandai bab yang diajarkan.
+4. **Siswa** di HP mengerjakan tryout bahasa (jawaban tersimpan setiap memilih) → **guru** memantau, nilai muncul otomatis.
+5. **Guru FMD** → input hasil tes fisik satu kelas → grafik siswa terhadap target lari 12 menit.
+6. **Guru** → catat pelanggaran → poin siswa menyentuh 20 → usulan SP1 → **pimpinan** menyetujui dan mencetak.
+7. **Pimpinan** → rapor bulanan → finalkan → "Kirim via WhatsApp" → wali membuka tautan tanpa login.
+8. **Pimpinan** → kesiapan seleksi → rekomendasikan satu siswa berindikator hijau → daftarkan ke jadwal rekrutmen → catat tonggak perjalanan.
+9. **Pimpinan** → log audit (siapa membuka data apa), lalu menu **Segera Hadir** sebagai peta jalan.
 
 ## 4. Akun demo
 

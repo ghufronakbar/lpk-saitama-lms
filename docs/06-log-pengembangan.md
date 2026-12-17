@@ -6,6 +6,41 @@ Format entri: tanggal, fase, ringkasan, rincian, masalah & solusi, verifikasi, l
 
 ---
 
+## 17 Desember 2026 — Audit dokumentasi teknis dan non-teknis
+
+**Fase:** 1E (dokumentasi). **Berikutnya:** deploy demo ke subdomain mengikuti doc 05 yang sudah dikoreksi, latihan presentasi pada data yang di-reset hari itu.
+
+### Ringkasan
+
+Semua dokumen dicocokkan ulang dengan kode, seeder, dan data demo: dokumen teknis (README, 01, 03, 05, 07, 08) dan non-teknis (02, 09, 10, 11, 12). Skema, enum, perintah artisan, akun demo, ambang rule set, label tombol di naskah, dan tautan antardokumen sudah cocok. Ditemukan dua kesalahan yang akan menggagalkan deploy demo dan dua yang akan membuat presenter salah klik. Keempatnya sudah diperbaiki.
+
+### Rincian
+
+- **PHP minimal 8.4.1, bukan 8.3.** Paket Symfony 8.2 di `composer.lock` membutuhkan PHP ≥ 8.4.1 (`vendor/composer/platform_check.php`). Diperbaiki di README, doc 05, 07, 08, dan catatan K-051.
+- **Server demo tidak boleh memakai `composer install --no-dev`.** `DemoCohortSeeder` memakai Faker, yang hanya ada di `require-dev`. Dengan `--no-dev`, `db:seed`, `lms:demo-reset`, dan reset otomatis pukul 02.00 gagal. Doc 05 §4.1 kini memisahkan perintah produksi dan demo.
+- **Siswa adegan 8 tidak lagi disebut namanya.** Seeder memakai seed acak tetap, tetapi jumlah undian bergantung pada hari reset (hari kerja, libur), jadi nilai dan indikator kesiapan bergeser. Pada data reset 14 Des, Eman Mahendra berindikator merah, padahal naskah menyebutnya hijau. Naskah kini memilih siswa lewat item dasbor "Indikator hijau, belum diputuskan · 138-A".
+- **Dagel Pradana belum di Jepang**: ia sedang pelatihan pemerintah (Tahap I). Tabel pemeran di doc 10 diperbaiki.
+- Perbaikan lain:
+    - doc 05: batas unggah 10 MB dipindah ke prasyarat; aplikasi wajib di akar subdomain, bukan subfolder; `public/hot` tidak boleh ikut diunggah;
+    - K-052: PDF dicetak dari browser, bukan dompdf;
+    - doc 03: `email_verified_at` dan tiga indeks unik;
+    - doc 08: versi Vite+ dan pengecualian `#[Fillable]` di `User`;
+    - doc 02: matriks akses siswa, skenario §3 diselaraskan dengan naskah 10, "Coming Soon" menjadi "Segera Hadir" seperti di aplikasi;
+    - doc 10: versi singkat ±20 menit, tombol panah ‹ › dan label "Ubah";
+    - doc 09: SP3 hanya bila diatur;
+    - doc 12: istilah teknis diganti bahasa awam.
+
+### Masalah & solusi
+
+- CI GitHub (`.github/workflows/tests.yml`) masih memakai PHP 8.3, jadi `composer install` di CI akan gagal. Atas permintaan pengembang, CI dan Dependabot **dihapus** dari repositori (K-102); pemeriksaan tetap dijalankan di lokal.
+- `CLAUDE.md` ada di `.gitignore`, jadi tidak ikut ke GitHub. Aturan pentingnya sudah diulang di doc 08 §6.
+
+### Verifikasi
+
+Klaim penting dicek ulang langsung: indikator kesiapan dihitung dengan `ReadinessIndicator` pada data sekarang, status siswa dibaca dari database, dan `platform_check.php` serta `composer.json` dibaca. `npm run check`, `npm run types:check`, `npm run build`, `vendor/bin/pint --test`, dan `php artisan test` lulus.
+
+---
+
 ## 14 Desember 2026 — Slide langkah dengan screenshot LMS
 
 **Fase:** 1E (bahan presentasi). **Berikutnya:** presentasi ke LPK, deploy demo ke subdomain.

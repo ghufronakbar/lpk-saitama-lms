@@ -31,28 +31,28 @@ Alasan utamanya: target hosting **cPanel** (K-052). Di cPanel tidak ada Node.js 
 
 ### Server (PHP)
 
-| Teknologi         | Versi | Dipakai untuk                                                                   |
-| ----------------- | ----- | ------------------------------------------------------------------------------- |
-| PHP               | ≥ 8.3 | Bahasa server                                                                   |
-| Laravel           | 13    | Kerangka utama: route, ORM Eloquent, validasi, antrean, scheduler               |
-| Laravel Fortify   | 1.x   | Login dengan **username** (bukan email), lupa password, 2FA opsional untuk staf |
-| Inertia (Laravel) | 3     | Mengirim data dari controller ke halaman React tanpa API terpisah               |
-| Laravel Wayfinder | 0.1   | Membuat fungsi TypeScript untuk setiap route, jadi URL di front-end bertipe     |
-| PHPUnit           | 12    | Tes otomatis                                                                    |
-| Pint              | 1.x   | Merapikan gaya kode PHP                                                         |
-| Larastan          | 3.x   | Analisis statis PHP                                                             |
+| Teknologi         | Versi   | Dipakai untuk                                                                   |
+| ----------------- | ------- | ------------------------------------------------------------------------------- |
+| PHP               | ≥ 8.4.1 | Bahasa server                                                                   |
+| Laravel           | 13      | Kerangka utama: route, ORM Eloquent, validasi, antrean, scheduler               |
+| Laravel Fortify   | 1.x     | Login dengan **username** (bukan email), lupa password, 2FA opsional untuk staf |
+| Inertia (Laravel) | 3       | Mengirim data dari controller ke halaman React tanpa API terpisah               |
+| Laravel Wayfinder | 0.1     | Membuat fungsi TypeScript untuk setiap route, jadi URL di front-end bertipe     |
+| PHPUnit           | 12      | Tes otomatis                                                                    |
+| Pint              | 1.x     | Merapikan gaya kode PHP                                                         |
+| Larastan          | 3.x     | Analisis statis PHP                                                             |
 
 ### Tampilan (JavaScript)
 
-| Teknologi         | Versi | Dipakai untuk                                                |
-| ----------------- | ----- | ------------------------------------------------------------ |
-| React             | 19    | Komponen halaman                                             |
-| TypeScript        | 5     | Tipe untuk props halaman dan route                           |
-| Tailwind CSS      | 4     | Gaya tampilan                                                |
-| shadcn/ui + Radix | —     | Komponen dasar yang aksesibel (dialog, select, menu)         |
-| lucide-react      | —     | Ikon                                                         |
-| sonner            | 2     | Notifikasi singkat (toast) dari server                       |
-| Vite+ (`vp`)      | 8     | Build, server pengembangan, format, dan lint dalam satu alat |
+| Teknologi         | Versi        | Dipakai untuk                                                |
+| ----------------- | ------------ | ------------------------------------------------------------ |
+| React             | 19           | Komponen halaman                                             |
+| TypeScript        | 5            | Tipe untuk props halaman dan route                           |
+| Tailwind CSS      | 4            | Gaya tampilan                                                |
+| shadcn/ui + Radix | —            | Komponen dasar yang aksesibel (dialog, select, menu)         |
+| lucide-react      | —            | Ikon                                                         |
+| sonner            | 2            | Notifikasi singkat (toast) dari server                       |
+| Vite+ (`vp`)      | 1.8 (Vite 8) | Build, server pengembangan, format, dan lint dalam satu alat |
 
 Node.js **24** dipakai hanya di komputer pengembang (lewat nvm). Tidak ada pustaka grafik: grafik tren dan corong dibuat sendiri dengan SVG/HTML di `resources/js/components/lms/`.
 
@@ -67,22 +67,22 @@ Node.js **24** dipakai hanya di komputer pengembang (lewat nvm). Tidak ada pusta
 
 ## 3. Susunan folder
 
-| Lokasi                             | Isi                                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `config/lms.php`                   | **Registry modul**: menu, grup, peran yang boleh akses, status (`siap`/`rencana`/`segera`), fase       |
-| `routes/web.php`                   | Semua route halaman, dibatasi middleware `role:...` atau `can:...`                                     |
-| `routes/console.php`               | Jadwal: pengosong antrean tiap menit, isi ulang demo opsional pukul 02.00                              |
-| `app/Http/Controllers/`            | Satu controller per area (siswa, absensi, ujian, rapor, seleksi, pengguna, rule set, ...)              |
-| `app/Models/`                      | Model Eloquent (atribut `#[Unguarded]`; diisi hanya dari data yang sudah divalidasi)                   |
-| `app/Enums/`                       | Status dan jenis dengan label Indonesia (`LifecycleStatus`, `SelectionStage`, `UserRole`, ...)         |
-| `app/Support/`                     | Logika bisnis yang dipakai bersama (lihat bagian 4)                                                    |
-| `database/migrations/`             | Skema; dijelaskan di [03-skema-database.md](03-skema-database.md)                                      |
-| `database/seeders/`                | Data referensi, akun staf, kurikulum dan bank soal contoh, angkatan contoh, log audit contoh           |
-| `resources/js/pages/`              | Halaman Inertia, satu folder per area                                                                  |
-| `resources/js/components/lms/`     | Komponen khusus LMS: formulir, badge status, grafik, kartu tugas, audio menyimak                       |
-| `resources/js/routes/`, `actions/` | Hasil Wayfinder (jangan diubah manual; buat ulang dengan `php artisan wayfinder:generate --with-form`) |
-| `tests/Feature/`                   | Tes per fase; memakai seluruh data demo                                                                |
-| `docs/`                            | Dokumentasi ini                                                                                        |
+| Lokasi                             | Isi                                                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `config/lms.php`                   | **Registry modul**: menu, grup, peran yang boleh akses, status (`siap`/`rencana`/`segera`), fase                                |
+| `routes/web.php`                   | Semua route halaman, dibatasi middleware `role:...` atau `can:...`                                                              |
+| `routes/console.php`               | Jadwal: pengosong antrean tiap menit, isi ulang demo opsional pukul 02.00                                                       |
+| `app/Http/Controllers/`            | Satu controller per area (siswa, absensi, ujian, rapor, seleksi, pengguna, rule set, ...)                                       |
+| `app/Models/`                      | Model Eloquent (atribut `#[Unguarded]`, kecuali `User` yang memakai `#[Fillable]`; diisi hanya dari data yang sudah divalidasi) |
+| `app/Enums/`                       | Status dan jenis dengan label Indonesia (`LifecycleStatus`, `SelectionStage`, `UserRole`, ...)                                  |
+| `app/Support/`                     | Logika bisnis yang dipakai bersama (lihat bagian 4)                                                                             |
+| `database/migrations/`             | Skema; dijelaskan di [03-skema-database.md](03-skema-database.md)                                                               |
+| `database/seeders/`                | Data referensi, akun staf, kurikulum dan bank soal contoh, angkatan contoh, log audit contoh                                    |
+| `resources/js/pages/`              | Halaman Inertia, satu folder per area                                                                                           |
+| `resources/js/components/lms/`     | Komponen khusus LMS: formulir, badge status, grafik, kartu tugas, audio menyimak                                                |
+| `resources/js/routes/`, `actions/` | Hasil Wayfinder (jangan diubah manual; buat ulang dengan `php artisan wayfinder:generate --with-form`)                          |
+| `tests/Feature/`                   | Tes per fase; memakai seluruh data demo                                                                                         |
+| `docs/`                            | Dokumentasi ini                                                                                                                 |
 
 ---
 
@@ -134,13 +134,13 @@ Node.js **24** dipakai hanya di komputer pengembang (lewat nvm). Tidak ada pusta
 
 ## 7. Tes dan pemeriksaan kualitas
 
-| Perintah              | Memeriksa                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| `php artisan test`    | 130 tes fitur (data demo lengkap di SQLite memori, ±1,5 menit)      |
-| `vendor/bin/pint`     | Gaya kode PHP                                                       |
-| `npm run types:check` | Tipe TypeScript                                                     |
-| `npm run check`       | Format dan lint front-end (perbaiki otomatis: `npm run check:fix`)  |
-| `npm run build`       | Build produksi tampilan (juga dibutuhkan tes yang merender halaman) |
+| Perintah              | Memeriksa                                                               |
+| --------------------- | ----------------------------------------------------------------------- |
+| `php artisan test`    | 130 tes fitur dan unit (data demo lengkap di SQLite memori, ±1,5 menit) |
+| `vendor/bin/pint`     | Gaya kode PHP                                                           |
+| `npm run types:check` | Tipe TypeScript                                                         |
+| `npm run check`       | Format dan lint front-end (perbaiki otomatis: `npm run check:fix`)      |
+| `npm run build`       | Build produksi tampilan (juga dibutuhkan tes yang merender halaman)     |
 
 Tes penting: `LmsAccessTest` (setiap peran hanya membuka yang boleh dibuka; bila struktur seeder berubah, tes ini yang pertama gagal), lalu satu berkas per fase: `AcademicCoreTest`, `ExamEngineTest`, `FmdDisciplineTest`, `ReportSelectionTest`, `DashboardAuditTest`, `SettingsPagesTest`. Skenario demo dipetakan ke tes di [04-fase-pengembangan.md](04-fase-pengembangan.md).
 

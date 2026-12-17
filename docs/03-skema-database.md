@@ -67,6 +67,7 @@ Kolom `id`, `created_at`, `updated_at` ada di semua tabel kecuali disebut lain. 
 | is_active                              | bool               | akun nonaktif tidak bisa login                                                                     |
 | deactivated_at                         | datetime, null     | diisi saat dinonaktifkan manual dari halaman Pengguna; mengalahkan aturan persetujuan wali (K-099) |
 | deactivated_reason                     | string, null       | alasan nonaktif manual                                                                             |
+| email_verified_at                      | datetime, null     | bawaan Laravel, belum dipakai                                                                      |
 | last_login_at                          | datetime, null     |                                                                                                    |
 | password, remember_token, two_factor_* |                    | bawaan Fortify                                                                                     |
 
@@ -132,7 +133,7 @@ Kunci `rules` (semua bisa diubah admin):
 | registration_opens_on      | date, null       |                                       |
 | starts_on / planned_end_on | date / date null |                                       |
 | status                     | string           | `direncanakan`, `berjalan`, `selesai` |
-| crm_batch_ref              | string, null     | integrasi CRM (Coming Soon)           |
+| crm_batch_ref              | string, null     | integrasi CRM (Segera Hadir)          |
 | notes                      | text, null       |                                       |
 
 **schedule_templates** — template jadwal (K-030)
@@ -189,7 +190,7 @@ Kunci `rules` (semua bisa diubah admin):
 | lifecycle_status                         | string               | enum `LifecycleStatus` (K-004)                              |
 | target_level                             | string, null         | mis. `JFT_A1` (K-005)                                       |
 | photo_path                               | string, null         | penyimpanan privat                                          |
-| crm_lead_id, lead_source                 | string, null         | integrasi CRM (Coming Soon)                                 |
+| crm_lead_id, lead_source                 | string, null         | integrasi CRM (Segera Hadir)                                |
 | joined_on                                | date, null           |                                                             |
 | notes                                    | text, null           |                                                             |
 | deleted_at                               | datetime, null       | soft delete                                                 |
@@ -208,7 +209,7 @@ Kunci `rules` (semua bisa diubah admin):
 
 ### Kurikulum dan kehadiran
 
-**curriculum_units** — bab: `program_id`, `code` (`KANA-H`, `KANA-K`, `BAB-01` … `BAB-35`), `sequence`, `level` (0 = kana, 1–3 = tingkat), `title`, `title_ja`, `summary`, `can_do`, `target_cefr`, `is_selection_critical`, `estimated_sessions`, `is_sample`.
+**curriculum_units** — bab: `program_id`, `code` (`KANA-H`, `KANA-K`, `BAB-01` … `BAB-35`), `sequence`, `level` (0 = kana, 1–3 = tingkat), `title`, `title_ja`, `summary`, `can_do`, `target_cefr`, `is_selection_critical`, `estimated_sessions`, `is_sample`. Unik per (`program_id`, `code`).
 
 **unit_items** — isi bab: `curriculum_unit_id`, `type` (`kosakata`, `pola_kalimat`, `kanji`, `ungkapan`), `term_ja`, `reading`, `romaji`, `meaning_id`, `example_ja`, `example_id`, `audio_path`, `sort_order`.
 
@@ -224,7 +225,7 @@ Kunci `rules` (semua bisa diubah admin):
 
 **exams** — jadwal ujian: `exam_blueprint_id`, `classroom_id`, `batch_id`, `title`, `mode` (`cbt`, `kertas`, `campuran`), `opens_at`, `closes_at`, `status` (`draf`, `dibuka`, `ditutup`; K-070), `max_attempts` (Fase 1B; bawaan tryout dari rule set `language_test.max_attempts`, lainnya 1; K-075), `created_by`. Siswa melihat ujian lewat scope `Exam::forStudent()` (kelasnya, atau angkatannya bila `classroom_id` kosong).
 
-**exam_questions**: `exam_id`, `question_id`, `section_index`, `sort_order`, `points`.
+**exam_questions**: `exam_id`, `question_id`, `section_index`, `sort_order`, `points`. Unik per (`exam_id`, `question_id`).
 
 **exam_attempts**: `exam_id`, `student_id`, `attempt_no`, `mode` (`cbt`, `kertas`), `started_at`, `deadline_at` (timer server = min(mulai + durasi, `exams.closes_at`); K-071), `submitted_at`, `status` (`berlangsung`, `selesai`, `kedaluwarsa` = waktu habis sebelum dikumpulkan), `score_raw`, `score_max`, `score_percent`, `score_scaled`, `passed`, `section_scores` (json `[{"index","name","correct","total"}]`, dalam poin), `tab_switch_count`, `current_section` + `section_started_at` (Fase 1B; posisi siswa pada navigasi terkunci per bagian, K-072), `entered_by` (untuk mode kertas). Unik per (`exam_id`, `student_id`, `attempt_no`): ketukan ganda "Mulai" tidak membuat dua percobaan.
 
@@ -248,7 +249,7 @@ Kunci `rules` (semua bisa diubah admin):
 
 **recruitment_rounds** — jadwal rekrutmen resmi: `program_id`, `name`, `location`, `organizer`, `registration_deadline`, `test_starts_on`, `rule_set_id`, `status` (`dibuka`, `berjalan`, `selesai`), `notes`.
 
-**selection_participations**: `student_id`, `recruitment_round_id`, `status` (`terdaftar`, `berjalan`, `lolos`, `gugur`, `mundur`), `failed_stage`, `registered_on`, `finished_on`, `notes`.
+**selection_participations**: `student_id`, `recruitment_round_id`, `status` (`terdaftar`, `berjalan`, `lolos`, `gugur`, `mundur`), `failed_stage`, `registered_on`, `finished_on`, `notes`. Unik per (`student_id`, `recruitment_round_id`).
 
 **selection_stage_results**: `selection_participation_id`, `stage` (enum `SelectionStage`, 8 tahap), `attempt_no`, `held_on`, `result` (`menunggu`, `lolos`, `gugur`), `score`, `notes`, `recorded_by`.
 

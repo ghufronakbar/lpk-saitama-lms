@@ -2,7 +2,7 @@
 
 Panduan presentasi MVP LMS ke LPK Saitama sebelum deploy. Isinya: persiapan, berapa profil browser, akun yang dipakai, lalu urutan adegan beserta apa yang diklik dan apa yang dikatakan. Semua data adalah **contoh** (nama siswa buatan, bertanda "Data di halaman ini adalah contoh").
 
-Durasi: **±25 menit demo + tanya jawab**. Bila waktu sempit, jalankan adegan bertanda ★ saja (±12 menit).
+Durasi: **±25 menit demo + tanya jawab**. Bila waktu sempit, jalankan adegan bertanda ★ saja (±20 menit).
 
 > **Catatan tanggal.** Angka, nama, dan nomor halaman di naskah ini dicek pada data hasil reset **11 Desember 2026**. Tanggal data demo menyesuaikan hari reset: angkatan baru mulai Selasa pertama bulan depan, dan rapor yang dibahas adalah rapor **bulan lalu**. Bila presentasi di hari lain, beberapa angka bisa sedikit bergeser. Latihan H-1 memastikannya; bila berbeda, pilih siswa lain dengan kondisi serupa (caranya ditulis di tiap adegan).
 
@@ -89,18 +89,18 @@ Satu profil browser hanya bisa login **satu akun** sekaligus, karena login disim
 
 Semua siswa bisa login dengan NIS dan password `password`, kecuali yang akunnya nonaktif.
 
-| Username / NIS                  | Nama                    | Gunanya di presentasi                                                                      |
-| ------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
-| `guru1`                         | Sensei Rina             | Guru cadangan; wali kelas 138-A, 140-B, 142-A                                              |
-| `1400003`                       | Gamanto Pertiwi (140-A) | Poin disiplin 22: satu catatan "Terlambat" (−2) membuatnya 20, lalu SP1 otomatis diusulkan |
-| `1380010`                       | Maras Hardiansyah       | Sudah punya SP1 yang menunggu persetujuan pimpinan                                         |
-| `1390016`                       | Dadi Sitompul (139-A)   | Rapor bulan lalu sudah final, belum dikirim ke wali                                        |
-| `1380014`                       | Eman Mahendra (138-A)   | Indikator kesiapan hijau, belum diputuskan                                                 |
-| `1370001`                       | Dagel Pradana           | Sudah di Jepang; contoh perjalanan sampai alumni                                           |
-| `1410001`                       | Leo Megantara (17 th)   | Contoh siswa di bawah 18 tahun: bisa login karena persetujuan wali sudah dicatat           |
-| `1400017`, `1400015`, `1400019` | Siswa 140-A lain        | Belum mengerjakan tryout; pakai bila Latif sudah dipakai saat latihan                      |
+| Username / NIS                  | Nama                           | Gunanya di presentasi                                                                       |
+| ------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `guru1`                         | Sensei Rina                    | Guru cadangan; wali kelas 138-A, 140-B, 142-A                                               |
+| `1400003`                       | Gamanto Pertiwi (140-A)        | Poin disiplin 22: satu catatan "Terlambat" (−2) membuatnya 20, lalu SP1 otomatis diusulkan  |
+| `1380010`                       | Maras Hardiansyah              | Sudah punya SP1 yang menunggu persetujuan pimpinan                                          |
+| `1390016`                       | Dadi Sitompul (139-A)          | Rapor bulan lalu sudah final, belum dikirim ke wali                                         |
+| lihat adegan 8                  | Siswa 138-A berindikator hijau | Belum diputuskan. Nilai dan indikator berubah tiap reset, jadi pilih dari dasbor (adegan 8) |
+| `1370001`                       | Dagel Pradana                  | Lolos seleksi, sedang pelatihan pemerintah (Tahap I); contoh mencatat tonggak perjalanan    |
+| `1410001`                       | Leo Megantara (17 th)          | Contoh siswa di bawah 18 tahun: bisa login karena persetujuan wali sudah dicatat            |
+| `1400017`, `1400015`, `1400019` | Siswa 140-A lain               | Belum mengerjakan tryout; pakai bila Latif sudah dipakai saat latihan                       |
 
-Data demo selalu sama setiap kali di-reset (nama, NIS, nomor halaman), hanya tanggalnya yang menyesuaikan hari ini.
+Nama, NIS, poin disiplin, SP, dan status rapor siswa di tabel ini sama setiap kali di-reset; tanggalnya menyesuaikan hari reset. **Nilai ujian, hasil tes fisik, dan indikator kesiapan bisa berbeda** menurut hari reset, karena jumlah sesi dan hari libur ikut menentukan hasil acakan. Karena itu siswa untuk adegan 8 dipilih dari dasbor, bukan dari nama.
 
 ---
 
@@ -153,11 +153,11 @@ Langkah di bawah untuk presentasi dari **laptop** (sebelum deploy). Bila nanti p
 
 Jadwal contoh dibuat dari template. Data ini dicek pada data demo bawaan.
 
-| Hari presentasi            | Sesi yang ada hari itu                                                      | Yang dibuka di adegan 3                                                                                     |
-| -------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Selasa, Rabu, Kamis, Sabtu | Bahasa 08:00 dan 10:15, kaiwa 12:15, jisshujikan asrama 19:30               | Guru → Absensi → **Kelas 140-A · 08:00** → Absen                                                            |
-| Jumat                      | FMD: simulasi matematika 08:00, latihan fisik 09:15, wawancara tiruan 13:00 | Guru → Absensi → **Kelas 140-A · 08:00** (FMD) → Absen. Dasbor Guru FMD juga menampilkan tombol "Input tes" |
-| Minggu, Senin              | Tidak ada sesi                                                              | Guru → Absensi → tombol **Hari sebelumnya** sampai Sabtu (atau Kamis) → Kelas 140-A → Absen                 |
+| Hari presentasi            | Sesi yang ada hari itu                                                      | Yang dibuka di adegan 3                                                                                                                   |
+| -------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Selasa, Rabu, Kamis, Sabtu | Bahasa 08:00 dan 10:15, kaiwa 12:15, jisshujikan asrama 19:30               | Guru → Absensi → **Kelas 140-A · 08:00** → Absen                                                                                          |
+| Jumat                      | FMD: simulasi matematika 08:00, latihan fisik 09:15, wawancara tiruan 13:00 | Guru → Absensi → **Kelas 140-A · 08:00** (FMD) → Absen. Dasbor Guru FMD juga menampilkan tombol "Input tes"                               |
+| Minggu, Senin              | Tidak ada sesi                                                              | Guru → Absensi → panah **‹** (Hari sebelumnya) sampai Sabtu (atau Kamis) → Kelas 140-A → **Ubah** (sesi lampau sudah berisi absen contoh) |
 
 Absensi hari sebelumnya tetap bisa diisi dan diubah, jadi rencana cadangan Minggu/Senin tetap mulus. Katakan saja "misalnya ini sesi hari Sabtu".
 
@@ -205,7 +205,7 @@ Format tiap adegan: **Profil** dan durasi, **Klik** (langkah di layar), **Kataka
 2. Klik **Angkatan 142** (status Direncanakan, kelas 142-A, belum ada siswa). Perhatikan tanggal mulainya di bawah judul, mis. "5 Jan 2027 – 3 Mei 2027".
 3. Klik **Buat sesi** → isi **Dari tanggal** = tanggal mulai angkatan (mis. 5 Jan 2027), **Sampai tanggal** = 11 hari kemudian (mis. 16 Jan 2027) → **Buat sesi**.
     - Penting: tanggal bawaan dialog adalah hari ini, sedangkan sesi hanya dibuat di dalam periode angkatan. Bila tidak diubah, hasilnya 0 sesi.
-4. Buka menu **Kelas & Jadwal** → pilih **Kelas 142-A** → klik **Minggu berikutnya** sampai minggu tanggal mulai angkatan: sesi sudah terisi.
+4. Buka menu **Kelas & Jadwal** → pilih **Kelas 142-A** → klik panah **›** (Minggu berikutnya) di samping tanggal sampai minggu tanggal mulai angkatan: sesi sudah terisi.
 5. (Singkat) Menu **Data Siswa**: tombol **Siswa baru** dan **Impor Excel/CSV**.
 
 **Katakan:**
@@ -271,7 +271,7 @@ Format tiap adegan: **Profil** dan durasi, **Klik** (langkah di layar), **Kataka
 
 **Klik:**
 
-1. Tunjukkan kartu atas: **Memenuhi lari 0/13**, target ≤ 12:00, push-up, sit-up, simulasi matematika.
+1. Tunjukkan kartu atas: **Memenuhi lari** (jumlahnya berubah tiap reset, mis. 2/13), target ≤ 12:00, push-up, sit-up, simulasi matematika.
 2. **Input hasil tes**. Tombol **Lari, Push-up, Sit-up, Tinggi, Berat** di atas tabel memilih kolom yang ditampilkan. Di samping tiap isian terlihat hasil tes sebelumnya.
 3. Isi kolom lari **Latif Saefullah**: `1145` (artinya 11 menit 45 detik). Isi dua-tiga siswa lain bila mau.
 4. **Simpan hasil** → kembali ke Kebugaran → klik **Latif Saefullah** → grafik perkembangan terhadap target.
@@ -336,11 +336,11 @@ Format tiap adegan: **Profil** dan durasi, **Klik** (langkah di layar), **Kataka
 
 **Klik:**
 
-1. Menu **Kesiapan Seleksi** → Kelas **138-A** → klik **Eman Mahendra** (hijau, belum diputuskan).
+1. Di dasbor pimpinan, klik item **Indikator hijau, belum diputuskan · 138-A** (atau menu **Kesiapan Seleksi** → Kelas **138-A** → saring indikator hijau) → klik satu siswa hijau yang belum diputuskan. Pada data reset 14 Des 2026 siswa itu **Prakosa Wacana** (`1380019`); cek namanya saat latihan H-1.
 2. Tunjukkan indikator: matematika, fisik, tryout bahasa, wawancara tiruan, kehadiran, disiplin, dokumen.
 3. **Keputusan rekomendasi** → pilih **Direkomendasikan** → isi **Alasan** → **Simpan keputusan**.
 4. Menu **Pelacak Seleksi** → tunjukkan corong per angkatan → buka jadwal **Kab. Magelang (contoh)** (status Tes berjalan).
-5. **Daftarkan peserta** → centang Eman Mahendra → **Daftarkan**.
+5. **Daftarkan peserta** → centang siswa yang baru direkomendasikan → **Daftarkan**.
 6. **Input hasil tahap** → isi tahap fisik untuk beberapa peserta → simpan. Tunjukkan peserta yang gugur tidak muncul di tahap berikutnya.
 7. Menu **Perjalanan & Alumni** → **Dagel Pradana** → **Catat tonggak** (tonggak berikutnya: Pelatihan Tahap II).
 
@@ -423,18 +423,18 @@ Pertanyaan lain dan istilah ada di [09-fungsi-aplikasi.md](09-fungsi-aplikasi.md
 
 ## 5. Bila ada kendala saat presentasi
 
-| Kendala                                      | Yang dilakukan                                                                                                                |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Tiba-tiba diminta login lagi                 | Login ulang dengan akun profil itu (password `password`). Lain kali centang **Ingat saya**.                                   |
-| Semua profil ter-logout                      | Kemungkinan data di-reset setelah login. Login ulang semua profil.                                                            |
-| HP tidak bisa membuka alamat                 | Pastikan satu Wi-Fi, server dijalankan dengan `--host=0.0.0.0`, dan IP benar. Bila tetap gagal, pakai profil Siswa di laptop. |
-| Di HP halaman putih atau tampilan berantakan | `composer run dev` masih jalan. Hentikan, jalankan `npm run build`, lalu `php artisan serve --host=0.0.0.0 --port=8000`.      |
-| Latif sudah mengerjakan tryout saat latihan  | Masih ada sisa percobaan (maks. 3), atau pakai siswa 140-A lain: `1400017`, `1400015`, `1400019`. Paling bersih: reset data.  |
-| Gamanto sudah kena SP saat latihan           | Reset data, atau tunjukkan SP Maras Hardiansyah yang sudah menunggu.                                                          |
-| Adegan 3 tidak ada sesi                      | Absensi → **Hari sebelumnya** sampai hari yang ada sesi.                                                                      |
-| Buat sesi Angkatan 142 menghasilkan 0 sesi   | Tanggal di luar periode angkatan. Isi mulai dari tanggal mulai angkatan (tertulis di halaman angkatan).                       |
-| `Unable to locate file in Vite manifest`     | Jalankan `npm run build`, lalu muat ulang.                                                                                    |
-| Server atau Wi-Fi mati dan tidak cepat pulih | Lanjutkan dengan slide langkah di deck (slide 7–8, 10–13, 15–16, 18–21): tiap adegan punya screenshot dan langkahnya.         |
+| Kendala                                      | Yang dilakukan                                                                                                                      |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Tiba-tiba diminta login lagi                 | Login ulang dengan akun profil itu (password `password`). Lain kali centang **Ingat saya**.                                         |
+| Semua profil ter-logout                      | Kemungkinan data di-reset setelah login. Login ulang semua profil.                                                                  |
+| HP tidak bisa membuka alamat                 | Pastikan satu Wi-Fi, server dijalankan dengan `--host=0.0.0.0`, dan IP benar. Bila tetap gagal, pakai profil Siswa di laptop.       |
+| Di HP halaman putih atau tampilan berantakan | `composer run dev` masih jalan. Hentikan, jalankan `npm run build`, lalu `php artisan serve --host=0.0.0.0 --port=8000`.            |
+| Latif sudah mengerjakan tryout saat latihan  | Masih ada sisa percobaan (maks. 3), atau pakai siswa 140-A lain: `1400017`, `1400015`, `1400019`. Paling bersih: reset data.        |
+| Gamanto sudah kena SP saat latihan           | Reset data, atau tunjukkan SP Maras Hardiansyah yang sudah menunggu.                                                                |
+| Adegan 3 tidak ada sesi                      | Absensi → panah **‹** (Hari sebelumnya) sampai hari yang ada sesi; tombolnya bertuliskan **Ubah** karena sudah berisi absen contoh. |
+| Buat sesi Angkatan 142 menghasilkan 0 sesi   | Tanggal di luar periode angkatan. Isi mulai dari tanggal mulai angkatan (tertulis di halaman angkatan).                             |
+| `Unable to locate file in Vite manifest`     | Jalankan `npm run build`, lalu muat ulang.                                                                                          |
+| Server atau Wi-Fi mati dan tidak cepat pulih | Lanjutkan dengan slide langkah di deck (slide 7–8, 10–13, 15–16, 18–21): tiap adegan punya screenshot dan langkahnya.               |
 
 ---
 

@@ -15,10 +15,11 @@ Seeder `DemoCohortSeeder` **hanya** jalan bila `APP_ENV` bukan `production`, jad
 
 | Kebutuhan    | Minimal                                                                                         | Cara cek di cPanel                |
 | ------------ | ----------------------------------------------------------------------------------------------- | --------------------------------- |
-| PHP          | **8.3** (Laravel 13, K-051). Disarankan 8.4.                                                    | _MultiPHP Manager_                |
+| PHP          | **8.4.1** atau lebih baru (Laravel 13 dengan Symfony 8, K-051). PHP 8.3 ditolak `composer`.     | _MultiPHP Manager_                |
 | Ekstensi PHP | bcmath, ctype, curl, dom, fileinfo, intl, mbstring, openssl, pdo_mysql, tokenizer, xml, zip, gd | _Select PHP Version → Extensions_ |
 | Database     | MySQL 8 atau MariaDB 10.6+                                                                      | _MySQL Databases_                 |
 | Akses SSH    | Sangat disarankan (untuk `composer` dan `artisan`)                                              | _Terminal_ atau _SSH Access_      |
+| Batas unggah | `upload_max_filesize` dan `post_max_size` ≥ 12 MB (audio soal dan dokumen siswa maks. 10 MB)    | _MultiPHP INI Editor_             |
 | Cron job     | 1 entri tiap menit                                                                              | _Cron Jobs_                       |
 | SSL          | HTTPS aktif (AutoSSL/Let's Encrypt)                                                             | _SSL/TLS Status_                  |
 | Node.js      | **Tidak perlu** di server. Front-end di-build di komputer lokal (K-056).                        | —                                 |
@@ -40,11 +41,13 @@ Kode aplikasi **tidak** diletakkan di `public_html`. Hanya folder `public/` yang
 
 Buat subdomain (mis. `lms.lpksaitama.example`) di _Domains_, lalu set **Document Root** ke `/home/USERCPANEL/lms-lpk-saitama/public`.
 
-Jika document root tidak bisa diarahkan ke luar `public_html`, buat symlink lewat SSH:
+Jika document root tidak bisa diarahkan ke luar `public_html`, buat symlink lewat SSH, lalu set document root subdomain ke `/home/USERCPANEL/public_html/lms`:
 
 ```bash
 ln -s /home/USERCPANEL/lms-lpk-saitama/public /home/USERCPANEL/public_html/lms
 ```
+
+Aplikasi harus dibuka di akar subdomain (`https://lms.lpksaitama.example`), **bukan** sebagai subfolder situs utama (`https://lpksaitama.example/lms`). Tautan di aplikasi dimulai dari akar domain, jadi di subfolder halaman akan 404.
 
 ---
 
@@ -64,7 +67,7 @@ npm run build
 
 Hasil build ada di `public/build/` dan **wajib ikut diunggah**. Tanpa folder ini halaman akan error _"Vite manifest not found"_.
 
-Folder yang **tidak** perlu diunggah: `node_modules/`, `tests/`, `.git/`, `database/database.sqlite`, `storage/logs/*`, `.env` lokal.
+Folder yang **tidak** perlu diunggah: `node_modules/`, `tests/`, `.git/`, `database/database.sqlite`, `storage/logs/*`, `.env` lokal, dan `public/hot` (ada selama `composer run dev` berjalan; bila ikut terunggah, halaman mencari aset ke komputer lokal).
 
 Unggah sebagai satu arsip `.zip` lewat _File Manager_, lalu ekstrak ke `/home/USERCPANEL/lms-lpk-saitama/`.
 
@@ -74,8 +77,16 @@ Unggah sebagai satu arsip `.zip` lewat _File Manager_, lalu ekstrak ke `/home/US
 
 ### 4.1 Dependensi PHP
 
+Produksi:
+
 ```bash
 cd ~/lms-lpk-saitama && composer install --no-dev --optimize-autoloader
+```
+
+Demo: **tanpa** `--no-dev`. Seeder data siswa contoh (`DemoCohortSeeder`) memakai Faker, yang hanya terpasang sebagai paket pengembangan; dengan `--no-dev`, `db:seed`, `lms:demo-reset`, dan reset otomatis pukul 02.00 akan gagal.
+
+```bash
+cd ~/lms-lpk-saitama && composer install --optimize-autoloader
 ```
 
 Jika `composer` tidak tersedia di server, jalankan perintah yang sama di lokal **dengan versi PHP yang sama dengan server**, lalu unggah folder `vendor/`.
@@ -210,7 +221,7 @@ cd ~/lms-lpk-saitama && php artisan down
 ```
 
 3. Unggah dan ekstrak arsip (timpa file lama, **jangan** timpa `.env` dan `storage/`).
-4. Jalankan:
+4. Jalankan (di demo, hilangkan `--no-dev`; lihat §4.1):
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -268,7 +279,6 @@ Simpan salinan di luar server (mis. Google Drive LPK) setidaknya seminggu sekali
 | Fitur                      | Fase | Persiapan di server                                                                                                                                                                                                      |
 | -------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | PDF rapor/SP/soal          | 2    | Sampai Fase 1D dicetak dari browser (K-077, K-087), tanpa paket tambahan. Bila nanti perlu PDF dari server: paket `barryvdh/laravel-dompdf` + font **Noto Sans JP** (OFL) di `storage/fonts`, batas memori PHP ≥ 256 MB. |
-| Unggah audio soal          | 1B   | `upload_max_filesize` dan `post_max_size` ≥ 20 MB di _MultiPHP INI Editor_.                                                                                                                                              |
 | Notifikasi WhatsApp (WAHA) | 2    | WAHA tidak bisa jalan di cPanel; butuh VPS/server terpisah. LMS hanya memanggil API-nya lewat antrean.                                                                                                                   |
 
 ---
@@ -281,7 +291,7 @@ Simpan salinan di luar server (mis. Google Drive LPK) setidaknya seminggu sekali
 | _Vite manifest not found_                                         | Folder `public/build/` belum diunggah. Jalankan `npm run build` di lokal lalu unggah.                                                                                                                                                                                  |
 | Error 419 / sesi habis saat login                                 | `APP_URL` tidak sama dengan alamat yang dibuka, atau HTTPS belum aktif padahal `SESSION_SECURE_COOKIE=true`.                                                                                                                                                           |
 | Perubahan `.env` tidak berpengaruh                                | Cache konfigurasi lama. Jalankan `php artisan optimize:clear` lalu `php artisan optimize`.                                                                                                                                                                             |
-| Versi PHP salah (`composer` menolak)                              | Atur PHP 8.3/8.4 di _MultiPHP Manager_ untuk subdomain, dan pakai path PHP yang sama di cron.                                                                                                                                                                          |
+| Versi PHP salah (`composer` menolak)                              | Atur PHP 8.4 (minimal 8.4.1) di _MultiPHP Manager_ untuk subdomain, dan pakai path PHP yang sama di cron.                                                                                                                                                              |
 | Antrean tidak jalan (notifikasi tidak keluar)                     | Cron `schedule:run` belum dibuat atau path PHP salah. Uji manual: `php artisan schedule:run`.                                                                                                                                                                          |
 | Demo menampilkan sesi "hari ini" belum diabsen dan tugas menumpuk | Data demo sudah lewat beberapa hari. Jalankan `php artisan lms:demo-reset --force` (§4.4a) atau nyalakan `LMS_DEMO_AUTO_RESET=true`.                                                                                                                                   |
 | Tautan rapor wali menampilkan 403                                 | Tautan sudah lewat 90 hari, `APP_KEY` diganti (semua tautan lama batal), atau alamat yang dibuka berbeda dari `APP_URL` saat tautan dibuat (http vs https). Buka rapor di LMS dan kirim ulang tautannya (K-088). **Jangan mengganti `APP_KEY`** setelah rapor dikirim. |
